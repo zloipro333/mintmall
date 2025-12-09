@@ -62,10 +62,11 @@ export default class Basket
             let position = this.order[key]
             return code + `${position.id < 10000000 ? position.id : 0} | ${position.name} | ${numberRUFormat(position.price)} | ${position.count}\n`;
         }, '') 
-        let sale = this.sale.percent ? `0 | Скидка | ${numberRUFormat( round(this.amount * this.sale.percent / 100, 2) )} | -1\n` : ''
+        // let sale = this.sale.percent ? `0 | Скидка | ${numberRUFormat( round(this.amount * this.sale.percent / 100, 2) )} | -1\n` : ''
         let amount = `\nИтого: ${payment.priceFormat(this.totalPrice)} (${payment.currentMethod.caption})`
 
-        return positions + sale + amount
+        // return positions + sale + amount
+        return positions + amount
     }
 
     get totalPrice ()
